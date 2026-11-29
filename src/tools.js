@@ -59,7 +59,7 @@ export async function agyReadOnlyCommand(input) {
 }
 
 async function runReadOnlyCommand(command, input) {
-  const args = ["--print", "--output-format", input.outputFormat || "json", command];
+  const args = ["--print", command, "--output-format", input.outputFormat || "json"];
   const result = await runAg(args, {
     cwd: input.cwd,
     timeoutMs: input.timeoutMs,
